@@ -40,6 +40,8 @@
 
 **4. Submit**
 - [x] Version page → **Add for Review** → Submit — 2026-11-06 9:03 PM. Seven items in review: the version and six purchases
+- [x] 2026-11-08: Apple's automated Kids Category (guideline 1.3) questionnaire arrived as a **Rejected** status (filed under 2.1.0 App Completeness). Answered in the thread the same day — but **a thread reply does not re-queue a rejected submission.** It sat at "Unresolved Issues" with a greyed-out Resubmit button for 8 days.
+- [x] 2026-11-16: fix = make an edit on the version (the 1.3 answers were added to App Review Information → Notes, which also helps the next reviewer), Save, then **Resubmit to App Review** becomes active. Resubmitted 2:06 PM, Waiting for Review. **Rule for every future "information needed" rejection: reply in the thread AND edit the notes AND resubmit.**
 - [ ] After approval: Release (manual or automatic as set on the version page), then update `public/landing.html`'s store CTA/toast with the real App Store link; put the Place Value / bundle line into the in-app Privacy/Terms/FAQ in the next build (the in-app FAQ still says "no bundle")
 
 **Done in-repo 2026-11-06:** listing doc (promo, description, What's New, review notes, what-ships note), landing pricing rows + FAQ + Family Sharing line, support "What's free" answer.
