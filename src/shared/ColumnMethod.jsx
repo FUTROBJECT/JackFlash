@@ -75,6 +75,8 @@ export function subMarksView(item, marks) {
 
 // A tap on a top cell in Pictorial / Abstract (and in the re-ask).
 //  addition    — toggles a carry "1" above the tapped column (any but ones).
+//                The caller refuses a NEW mark the sum doesn't need
+//                (modules/add.jsx addRegroupCheck), as it does for subtraction.
 //  subtraction — renames: allowed only if the tapped column's current value is
 //                ≥ 1 and its right-hand neighbour's is < 10 (a renamed 10 can
 //                be tapped again to pass a trade on).

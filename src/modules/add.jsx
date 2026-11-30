@@ -1037,6 +1037,23 @@ export function subRegroupCheck(item, have, done, i) {
   return { ok: false, notice: `No need to ${REGROUP.verb} here.` };
 }
 
+// Addition twin of subRegroupCheck, for a tap on the written sum: a regroup "1"
+// above grid column `i` is needed only when the column to its right really
+// makes the next unit — counting a regroup that arrives from further right
+// (199 + 1). Same condition as the chart's Regroup button (canTradeAdd). The
+// refusal names the place but never its total.
+export function addRegroupCheck(item, i) {
+  const cols = item.columns;
+  const r = i + 1;
+  if (r >= cols) return { ok: false, notice: `No need to ${REGROUP.verb} here.` };
+  if (addStandard(item.a, item.b, cols).carryOut[r]) return { ok: true };
+  const codes = placeCodes(cols);
+  return {
+    ok: false,
+    notice: `The ${PL_PLUR[codes[r]]} don’t make a ${PL_SING[codes[i]]}. No need to ${REGROUP.verb}.`,
+  };
+}
+
 // Chart view for subRegroupCheck.
 export function chartRegroupCheck(item, st, i) {
   const have = st.counts.map((c, j) => c - st.taken[j]);
@@ -1598,6 +1615,16 @@ function runAddSelfCheck() {
     const remaining = state.counts.map((c, g) => c - state.taken[g]);
     if (remaining.join("") !== digitArr(i.correctAnswer, i.columns).join("")) fail(`${i.itemKey}: afterTradesState ${remaining} != answer`);
     if (i.op === "-" && trades.join(",") !== subStandard(i.a, i.b, i.columns).trades.join(",")) fail(`${i.itemKey}: chart trades != written trades`);
+
+    // Needed-regroup rule on the written sum (addRegroupCheck): exactly the
+    // canonical carries are accepted — never a needed one refused, never an
+    // unneeded one drawn (526 + 170 once took a "1" above every column).
+    if (i.op === "+") {
+      const need = canonicalMarks(i).carry;
+      for (let g = 0; g < i.columns - 1; g++) {
+        if (addRegroupCheck(i, g).ok !== need.includes(g)) fail(`${i.itemKey}: addRegroupCheck wrong at column ${g}`);
+      }
+    }
 
     // Needed-regroup rule (subRegroupCheck): a child solving right to left —
     // regrouping from the nearest column with discs only when a column is

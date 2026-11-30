@@ -36,7 +36,7 @@ import {
 import addModule, {
   ADD_POOL, REGROUP, shouldAllowSkill, wasAttempted, digitArr,
   initDiscState, tradeAdd, tradeSub, takeSub, tradeableFor, takeLabelsFor,
-  afterTradesState, canonicalMarks, subRegroupCheck, chartRegroupCheck, correctDigitCells, diagnosedPlace, buildAddLine,
+  afterTradesState, canonicalMarks, subRegroupCheck, addRegroupCheck, chartRegroupCheck, correctDigitCells, diagnosedPlace, buildAddLine,
   mentalPlan,
 } from "./modules/add.jsx";
 import { formatNumber } from "./modules/placeValue.jsx";
@@ -914,6 +914,12 @@ export default function AddPractice({
       if (markNoticeTimerRef.current) clearTimeout(markNoticeTimerRef.current);
       markNoticeTimerRef.current = setTimeout(() => setMarkNotice(null), ms);
     };
+    // Addition: a "1" goes above a column only when the column to its right
+    // makes the next unit (the chart's rule). Taking a mark off is always free.
+    if (currentItem.op === "+" && idx < currentItem.columns - 1 && !marks.carry.includes(idx)) {
+      const check = addRegroupCheck(currentItem, idx);
+      if (!check.ok) { flash(check.notice, 3200); return; }
+    }
     const next = applyTopTap(currentItem, marks, idx);
     if (next !== marks) {
       // Same rule as the chart: rename a top digit only when it's needed.
@@ -922,6 +928,9 @@ export default function AddPractice({
         const check = subRegroupCheck(currentItem, cur, cur.map(() => false), idx);
         if (!check.ok) { flash(check.notice, 3200); return; }
       }
+      // A mark that goes in clears a refusal chip still showing from the tap before.
+      if (markNoticeTimerRef.current) clearTimeout(markNoticeTimerRef.current);
+      setMarkNotice(null);
       setMarks(next);
       return;
     }

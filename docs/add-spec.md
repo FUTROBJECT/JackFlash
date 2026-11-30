@@ -267,6 +267,7 @@ There are **no `<input>` elements at all** for `column` items.
 The marks are the written algorithm's notation. They are **not evaluated, not logged, not persisted**, and they reset with every item. In Pictorial and Abstract they are drawn by tapping the **top-number row**; in Concrete they mirror the chart (§4.2).
 
 - **Addition:** tapping a top cell in any column except ones toggles a small "1" in the mark margin above it. Blank top cells (the thousands of a 3-digit top number) are tappable too.
+  - Allowed only where the sum needs it: the column to the right makes the next unit, counting a regroup that arrives from further right (`addRegroupCheck`, 2026-11-30 — see "Addition marks only when needed"). Taking a mark off is always allowed.
 - **Subtraction ("rename"):** tapping a top digit `d ≥ 1`, in any column except ones, strikes it through and writes `d − 1` small above it; the right-hand neighbour gains 10, drawn as a small "1" before its digit ("13", or "10" from a zero).
   - Allowed only if the neighbour's current top value is < 10.
   - A renamed 10 can be tapped again to pass a trade on. So 5,003 takes three taps to become 4 · 9 · 9 · 13: that is "across zeros" in the written method.
@@ -771,6 +772,23 @@ Adam's next phone test showed 486 − 52 still displaying "Regroup →" on the h
 **Now:** in subtraction no Regroup button shows at the start. When the child taps a Take that comes up short, the column is marked `asked` (disc state, reset per item and by Start over) and the cream chip says what to do ("Only 3 ones. Regroup 1 ten into 10 ones first." / "No tens yet — regroup 1 hundred first."). A Regroup button then appears only on the column that is the nearest lender for an asked, short column, through empty columns for across zeros (`subRegroupCheck` returns `serves`). The child still discovers the need himself, by trying the take. Addition is unchanged: its button appears only when a column reaches 10, which always needs regrouping. The written-sum taps keep the reasoned refusals.
 
 **Checks:** the DEV self-check now also asserts that no subtraction item shows a Regroup button before any take, and that after each short take the right lender shows one. Its first run caught a real gap (across zeros, the hundreds wasn't credited with serving the ones through the empty tens), fixed before shipping. All 56 items pass. In the preview at 393×852: 486 − 52 shows no Regroup button at all; 503 − 178 shows the hundreds button after Take 8 comes up short, then the tens button, then none, ending on 325 with the book's marks.
+
+## Addition marks only when needed (2026-11-30)
+
+**Bug found by Adam on the phone (1.2 (11)):** 526 + 170 needs no regrouping, but in Pictorial and Abstract a tap on the 5 and the 2 drew a regroup "1" above the hundreds and the tens (§5.3 as first written: any tap toggles). With "Tap a top digit to regroup" above the sum, it read as the app asking for a regroup. Scoring was never affected.
+
+**Rule (`addRegroupCheck` in `src/modules/add.jsx`):** a tap draws a "1" above column *i* only when column *i + 1* really makes the next unit in the standard algorithm, counting a regroup that arrives from further right (196 + 307: the hundreds mark is accepted with or without the tens mark drawn first). It is the same condition as the chart's Regroup button (`canTradeAdd`), so the three modes now agree. Taking a mark off is always allowed.
+
+**The digits stay tappable and the hint stays the same on every item**, so nothing gives away whether a problem needs regrouping before the child decides. An unneeded tap is refused with a cream chip that names the place but never its total:
+- "The ones don’t make a ten. No need to regroup."
+- "The tens don’t make a hundred. No need to regroup."
+- "The hundreds don’t make a thousand. No need to regroup."
+
+A mark that goes in also clears a refusal chip still showing from the tap before (addition and subtraction).
+
+**Proof it never blocks a correct method:** the DEV self-check asserts, for all 56 addition column items and every column, that a tap is accepted exactly where the canonical marks (`canonicalMarks`) have a carry.
+
+**Verified in the preview (375px, chip also at 320px):** 526 + 170 in Pictorial, both taps refused, no marks; the same on its re-ask grid after a wrong answer; 625 + 158, 509 + 284, 418 + 326 (tens mark accepted, hundreds refused; toggle off and on; Undo marks); 3,475 + 1,268 in Abstract (hundreds before tens accepted, thousands refused; wrong answer, re-ask marks, second miss). Regression: Concrete chart regroups still mirror into the marks (6,258 + 1,375, wrong then right); subtraction refusals and a needed rename unchanged (607 − 305, 452 − 137); Multiply wrong then right.
 
 ## As built — pass 2 (2026-10-06, groups mental + words)
 
