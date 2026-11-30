@@ -1,13 +1,13 @@
 # JackFlash — App Store v1 Launch: Readiness Status & Punch List
 
 **Audited:** 2026-08-21 (full repo verification sweep — build, flags, offline, assets, compliance). **Updated:** 2026-11-06 (decided: submit **1.2 (9)** to the App Store as the first public release; 1.0 and 1.1 never shipped. Listing, landing and support copy updated for 1.2).
-**❌ 1.2 (10) rejected 2026-11-29 (Guideline 2.1(a), crash on launch; submission 62b3e0b4-…). Cause found and fixed in the native shell; 1.2 (11) is ready to archive and resubmit — see the next section.** 1.2 (10) had been submitted 2026-11-06 9:03 PM with all six in-app purchases and resubmitted 2026-11-16.
+**❌ 1.2 (10) rejected 2026-11-29 (Guideline 2.1(a), crash on launch; submission 62b3e0b4-…). Cause found and fixed in the native shell; **1.2 (11) archived and uploaded 2026-11-29 10:16 PM** (from `main`). Still to do: select build 11, add the review note, Resubmit — see the next section.** 1.2 (10) had been submitted 2026-11-06 9:03 PM with all six in-app purchases and resubmitted 2026-11-16.
 
 ---
 
 ## ❌ 1.2 (10) rejected for a crash on launch — fixed in 1.2 (11) (2026-11-29)
 
-**What Apple saw.** "We were unable to review the app because it crashed on launch" on an iPhone 17 Pro Max and an iPad Air 11-inch (M3), both iOS/iPadOS 27.2.1. Six crash logs, three per device, all identical. They are in `Crash Reports/` at the repo root (untracked).
+**What Apple saw.** "We were unable to review the app because it crashed on launch" on an iPhone 17 Pro Max and an iPad Air 11-inch (M3), both iOS/iPadOS 27.2.1. Six crash logs, three per device, all identical. They are in `Crash Reports/` at the repo root (committed 2026-11-29).
 
 **The crash.** `EXC_BREAKPOINT` (SIGTRAP) on the main thread, 60–100 ms after the process starts, before any plugin, web view or JS runs:
 
@@ -48,17 +48,17 @@ App        main          (symbolicated with the 1.2 (10) dSYM, UUID 4C7FC876-…
 
 **Rule from now on.** The device pass runs in Release, on the iOS version that is current on the day of submission, on an iPhone and an iPad (simulators at the least: `JF iPhone 17 Pro Max 27.2` and `JF iPad Air 11 M3 27.2` exist on the Mac). After any Xcode or iOS update, launch the store build before archiving.
 
-**What 1.2 (11) contains — Adam's choice.** `main` carries three app commits made after the build-10 archive (2026-11-09: bar-model connector and comparison bar, Parent Zone tab row, parent-gate question on two lines and centred place-value charts; `src/ParentZone.jsx` and `src/shared/barComponents.jsx`). They have been seen on the simulator only in passing, never on a device.
+**What 1.2 (11) contains — decided 2026-11-29: ship `main` (option a).** `main` carries three app commits made after the build-10 archive (2026-11-09: bar-model connector and comparison bar, Parent Zone tab row, parent-gate question on two lines and centred place-value charts; `src/ParentZone.jsx` and `src/shared/barComponents.jsx`). They have been seen on the simulator only in passing, never on a device.
 - (a) Archive from `main`: the fix plus those three changes.
 - (b) Archive from `release/1.2-build-11`: the build-10 commit `54ee5d9` plus only the fix and build number 11. Smallest change from what was device-tested on 2026-11-07.
 
 **Resubmit — in order**
-- [ ] Check out the chosen branch in the primary checkout, then `npm run cap:sync` (store build, never the tester one)
-- [ ] Archive and upload 1.2 (11)
+- [x] Store `cap:sync` in the primary checkout on `main` — 2026-11-29
+- [x] **1.2 (11) archived and uploaded 2026-11-29 10:16 PM** from the CLI (`JackFlash 1.2 (11).xcarchive` in Xcode's Archives, 2026-11-29; dSYM UUID 56D55B94-…). Checked in the archive before upload: version 1.2, build 11, iOS 27.2 SDK, `App.SceneDelegate` compiled in, store web bundle
 - [ ] On the 1.2 version page, select build 11
 - [ ] App Review Information → Notes: add "Build 11 fixes the crash on launch reported for build 10 on iOS 27.2.1. The app now adopts the UIScene life cycle, which iOS 27 requires for apps built with the iOS 27 SDK."
 - [ ] **Resubmit to App Review.** A reply in the thread alone does not re-queue a rejected submission (that cost eight days in November). Reply in the thread as well.
-- [ ] Bump the build number to 12
+- [x] Build number bumped to 12 — 2026-11-29
 
 ---
 
