@@ -52,6 +52,8 @@ App        main          (symbolicated with the 1.2 (10) dSYM, UUID 4C7FC876-…
 - (a) Archive from `main`: the fix plus those three changes.
 - (b) Archive from `release/1.2-build-11`: the build-10 commit `54ee5d9` plus only the fix and build number 11. Smallest change from what was device-tested on 2026-11-07.
 
+**On `main` but not in build 11 (2026-11-30):** addition regroup marks are accepted only where the sum needs them (3bf622b; Adam found 526 + 170 taking a regroup "1" on the phone). Play-tested in the preview, not on a device. It rides in the next build (12) — `docs/add-spec.md` → "Addition marks only when needed".
+
 **Resubmit — in order**
 - [x] Store `cap:sync` in the primary checkout on `main` — 2026-11-29
 - [x] **1.2 (11) archived and uploaded 2026-11-29 10:16 PM** from the CLI (`JackFlash 1.2 (11).xcarchive` in Xcode's Archives, 2026-11-29; dSYM UUID 56D55B94-…). Checked in the archive before upload: version 1.2, build 11, iOS 27.2 SDK, `App.SceneDelegate` compiled in, store web bundle
