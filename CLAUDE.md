@@ -135,11 +135,18 @@ submission). Read it before any store-facing work. Key state:
 
 - **Launch shape:** Multiply (free) + Fractions ($3.99, Foundations free). Bundle
   and the other modules stay off until they ship.
-- **Web and iOS are ready; Android is not.** Xcode 26 + CocoaPods are on the
+- **Web and iOS are ready; Android is not.** Xcode 27.2 + CocoaPods are on the
   build machine and `ios/` is generated and tracked (Capacitor 8, SPM plugins;
   Xcode team `9BA8CS8TP8`, automatic signing). `android/` is not generated.
   `ios/App/App/public` is gitignored — it holds whatever was last synced, so
   **committing to `main` never updates the phone.**
+- **The iOS shell uses the UIScene life cycle** (`SceneDelegate.swift`, scene
+  manifest in `Info.plist`). Apple rejected 1.2 (10) because it crashed at
+  launch on iOS 27: an app built with the iOS 27 SDK must adopt scenes, and the
+  device pass had run on iOS 26. Before any archive, launch the Release store
+  build on the iOS version current that day, on an iPhone and an iPad
+  (simulators `JF iPhone 17 Pro Max 27.2` / `JF iPad Air 11 M3 27.2` at the
+  least). Details: `docs/launch-checklist.md`.
 - **Phone test build** (Adam's iPhone 16 is usually connected; find its UDID
   with `xcrun devicectl list devices`). Run from the primary checkout, where
   `ios/` lives:

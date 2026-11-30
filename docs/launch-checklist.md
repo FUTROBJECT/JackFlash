@@ -1,7 +1,64 @@
 # JackFlash — App Store v1 Launch: Readiness Status & Punch List
 
 **Audited:** 2026-08-21 (full repo verification sweep — build, flags, offline, assets, compliance). **Updated:** 2026-11-06 (decided: submit **1.2 (9)** to the App Store as the first public release; 1.0 and 1.1 never shipped. Listing, landing and support copy updated for 1.2).
-**🚀 Submitted for App Store review: 1.2 (10), 2026-11-06 9:03 PM (submission 62b3e0b4-…), with all six in-app purchases — every item Waiting for Review.** Apple emails the account holder on each status change. The ordered list below is what got it there; the only open items are post-launch.
+**❌ 1.2 (10) rejected 2026-11-29 (Guideline 2.1(a), crash on launch; submission 62b3e0b4-…). Cause found and fixed in the native shell; 1.2 (11) is ready to archive and resubmit — see the next section.** 1.2 (10) had been submitted 2026-11-06 9:03 PM with all six in-app purchases and resubmitted 2026-11-16.
+
+---
+
+## ❌ 1.2 (10) rejected for a crash on launch — fixed in 1.2 (11) (2026-11-29)
+
+**What Apple saw.** "We were unable to review the app because it crashed on launch" on an iPhone 17 Pro Max and an iPad Air 11-inch (M3), both iOS/iPadOS 27.2.1. Six crash logs, three per device, all identical. They are in `Crash Reports/` at the repo root (untracked).
+
+**The crash.** `EXC_BREAKPOINT` (SIGTRAP) on the main thread, 60–100 ms after the process starts, before any plugin, web view or JS runs:
+
+```
+UIKitCore  __UIApplicationEvaluateRuntimeIssueForNoSceneLifecycleAdoption_block_invoke
+UIKitCore  -[UIApplication workspace:didCreateScene:withTransitionContext:completion:]
+…
+UIKitCore  UIApplicationMain
+App        main          (symbolicated with the 1.2 (10) dSYM, UUID 4C7FC876-…, matches the reports)
+```
+
+**Cause.** Build 10 was built with Xcode 27.2 against the iOS 27.2 SDK and still used the app-delegate-only life cycle from the Capacitor 8.4 template: no `UIApplicationSceneManifest` in `Info.plist`, no scene delegate. On iOS 27, UIKit stops an app built with the iOS 27 SDK at launch if it has not adopted the UIScene life cycle. iOS 26 lets the same binary run.
+
+**Why the 2026-11-07 device pass missed it.** Adam's iPhone 16 was still on iOS 26 (Xcode's device records show 26.6.2; the phone took an OS update on 2026-11-22 and is on 27.2.1 now). The Mac only had the iOS 26.5 simulator, and no iPad was in the pass at all.
+
+**Reproduced 2026-11-29** with the unfixed store build in Release:
+- iOS 27.2 simulators, iPhone 17 Pro Max and iPad Air 11-inch (M3): same trap, same frames, every launch.
+- Adam's iPhone 16 on iOS 27.2.1 with the installed 1.2 (10): same trap (`App-2026-11-29-220341.ips` on the phone).
+- iOS 26.5 simulators, iPhone and iPad: launches normally.
+
+**Fix (native shell only, no JS, no dependency change).** Adopt the UIScene life cycle the way Capacitor's 8.6 iOS template does:
+- `ios/App/App/SceneDelegate.swift` (new): creates the window and the `CAPBridgeViewController`; passes URL opens to `ApplicationDelegateProxy` (Capacitor 8.4.2 has no `SceneDelegateProxy`).
+- `ios/App/App/AppDelegate.swift`: `application(_:configurationForConnecting:options:)` replaces the two URL handlers, which are never called under scenes.
+- `ios/App/App/Info.plist`: `UIApplicationSceneManifest` (single scene).
+- `ios/App/App.xcodeproj/project.pbxproj`: the new file. Build number is 11.
+
+**Verified 2026-11-29 on the fixed store build, Release configuration:**
+- [x] iOS 27.2 simulator, iPhone 17 Pro Max: fresh install launches; onboarding, profile with the iPhone keyboard, Multiply practice (one wrong answer with the reveal, then right), kill and relaunch keeps the profile, parent gate, Parent Zone store screen with prices
+- [x] iOS 27.2 simulator, iPad Air 11-inch (M3): fresh install launches (five times, once after erasing the simulator); splash and onboarding
+- [x] iOS 26.5 simulator, iPad Air 11-inch (M4): still launches (older iOS not broken)
+- [x] Adam's iPhone 16, iOS 27.2.1: installed over build 10, launched from the Mac, process still running after 23 s, no new crash log
+- [x] Web build green
+- [ ] **Adam, on the phone:** look at the screen (the Mac can only see that the process is alive), then one sandbox purchase and one Restore — the purchase sheet now presents from a scene-owned window and has not been exercised
+- [ ] Launch with the network off (not possible on the simulator without taking the Mac offline; passed on build 10 and the fix does not touch networking)
+- [ ] A real iPad, if one is to hand
+
+**Seen once, not explained.** The very first launch on a simulator that has just been created is slow to draw: blank cream screen for 6–20 s, then the splash. One such launch stayed blank for over a minute until the app was relaunched; nine later first launches drew normally. The first render waits on `Preferences.get` with no timeout (`hydrateFromDurable` in `src/storage.js`), which is the same in build 10. A timeout there needs care (rendering before a restore could overwrite the durable copy), so it is not in this fix. Post-launch item.
+
+**Rule from now on.** The device pass runs in Release, on the iOS version that is current on the day of submission, on an iPhone and an iPad (simulators at the least: `JF iPhone 17 Pro Max 27.2` and `JF iPad Air 11 M3 27.2` exist on the Mac). After any Xcode or iOS update, launch the store build before archiving.
+
+**What 1.2 (11) contains — Adam's choice.** `main` carries three app commits made after the build-10 archive (2026-11-09: bar-model connector and comparison bar, Parent Zone tab row, parent-gate question on two lines and centred place-value charts; `src/ParentZone.jsx` and `src/shared/barComponents.jsx`). They have been seen on the simulator only in passing, never on a device.
+- (a) Archive from `main`: the fix plus those three changes.
+- (b) Archive from `release/1.2-build-11`: the build-10 commit `54ee5d9` plus only the fix and build number 11. Smallest change from what was device-tested on 2026-11-07.
+
+**Resubmit — in order**
+- [ ] Check out the chosen branch in the primary checkout, then `npm run cap:sync` (store build, never the tester one)
+- [ ] Archive and upload 1.2 (11)
+- [ ] On the 1.2 version page, select build 11
+- [ ] App Review Information → Notes: add "Build 11 fixes the crash on launch reported for build 10 on iOS 27.2.1. The app now adopts the UIScene life cycle, which iOS 27 requires for apps built with the iOS 27 SDK."
+- [ ] **Resubmit to App Review.** A reply in the thread alone does not re-queue a rejected submission (that cost eight days in November). Reply in the thread as well.
+- [ ] Bump the build number to 12
 
 ---
 
