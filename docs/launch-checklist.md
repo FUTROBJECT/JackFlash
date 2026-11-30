@@ -1,43 +1,47 @@
 # JackFlash — App Store v1 Launch: Readiness Status & Punch List
 
 **Audited:** 2026-08-21 (full repo verification sweep — build, flags, offline, assets, compliance). **Updated:** 2026-11-06 (decided: submit **1.2 (9)** to the App Store as the first public release; 1.0 and 1.1 never shipped. Listing, landing and support copy updated for 1.2).
-**Verdict: the repo is launch-ready.** Everything left is in App Store Connect plus one device pass — the ordered list is the next section.
+**🚀 Submitted for App Store review: 1.2 (10), 2026-11-06 9:03 PM (submission 62b3e0b4-…), with all six in-app purchases — every item Waiting for Review.** Apple emails the account holder on each status change. The ordered list below is what got it there; the only open items are post-launch.
 
 ---
 
 ## 🚀 Submit 1.2 (9) — the ordered list (2026-11-06)
 
-**2026-11-06 update: 1.2 (9) is superseded.** Adam's first Build & Read item on build 9 opened with no chart and no "Show me" (the item picker's on-ramp check read a stale Pictorial mode while the group default switched to Concrete; fixed in `place-value-practice.jsx`, commit after 68756be). Archive and upload **1.2 (10)** before step 2 (`CURRENT_PROJECT_VERSION` is already 10): `npm run cap:sync` (store build, never tester) → Any iOS Device → Product → Archive → Distribute → App Store Connect → Upload; bump the build number to 11 after. Then everything below applies to 1.2 (10).
+**2026-11-06 update: 1.2 (9) is superseded.** Adam's first Build & Read item on build 9 opened with no chart and no "Show me" (the item picker's on-ramp check read a stale Pictorial mode while the group default switched to Concrete; fixed in `place-value-practice.jsx`, 9e1c50a). PR #2 (store copy, that fix, the header pull-tab + 32px gutter) merged 2026-11-07.
+- [x] **1.2 (10) archived and uploaded 2026-11-07** (store build from the primary checkout). Build number now 11. Everything below applies to 1.2 (10).
 
 **1. In-app purchases (App Store Connect → Monetization → In-App Purchases)**
-- [ ] Create `module.placevalue.full` — $3.99 tier, non-consumable, display name "Place Value", description from `purchaseManager.js`; review screenshot `screenshots/iap-review/place-value-and-all-of-jackflash.png`
-- [ ] Create `bundle.all` — $9.99 — "All of JackFlash" — "Every module, including the ones still to come."; same screenshot
-- [ ] Create `bundle.rest.one` — $5.99 — "The rest of JackFlash" — "Every other module, including ones to come."; screenshot `rest-of-jackflash-owns-one.png`
-- [ ] Create `bundle.rest.two` — $1.99 — "The rest of JackFlash" — same description; screenshot `rest-of-jackflash-owns-two.png`
-- [ ] Upload the review screenshot on `module.add.full` too if it still shows "Missing Metadata" (`add-subtract-store.png`). All six should read **Ready to Submit**. Do **not** click "Add for Review" on any product page.
-- [ ] **Family Sharing: Turn On** for all six (Fractions and Add included). Irreversible; the copy already says it's on.
-- [x] RevenueCat already has every entitlement, product and package (`fractions`, `add`, `placeValue`, `all`; packages in the current `default` offering)
+- [x] Create `module.placevalue.full` — $3.99 tier, non-consumable, display name "Place Value", description from `purchaseManager.js`; review screenshot `screenshots/iap-review/place-value-and-all-of-jackflash.png`
+- [x] Create `bundle.all` — $9.99 — "All of JackFlash" — "Every module, including the ones still to come."; same screenshot
+- [x] Create `bundle.rest.one` — $5.99 — "The rest of JackFlash" — "Every other module, including ones to come."; screenshot `rest-of-jackflash-owns-one.png`
+- [x] Create `bundle.rest.two` — $1.99 — "The rest of JackFlash" — same description; screenshot `rest-of-jackflash-owns-two.png`
+- [x] Upload the review screenshot on `module.add.full` too if it still shows "Missing Metadata" (`add-subtract-store.png`). All six should read **Ready to Submit**. Do **not** click "Add for Review" on any product page.
+- [x] **Family Sharing: Turn On** for all six — done 2026-11-07. All six show as Drafts / "Prepare for Submission" (the current ASC label for not-yet-submitted purchases); they ride with the 1.2 version.
+- [x] RevenueCat: entitlements and products existed, but **the `default` offering only held the Fractions package** — the October notes below claiming `add`, `placeValue`, `all`, `rest1`, `rest2` packages were wrong (first sandbox try on 1.2 (10): "Product not found in store offerings" for Place Value and Add). Five custom packages added to `default` 2026-11-07; store shows all prices on device
 
 **2. Version page (App Store → the 1.0 draft)**
-- [ ] Change the version to **1.2** (General → Version), then Build → select **1.2 (10)** (not 9 — see the update above)
-- [ ] Paste from `JackFlash-AppStore-Listing.md`: name, subtitle, promotional text (1.2, 159 chars), description (3,325 chars), keywords, What's New (1.2)
-- [ ] In-App Purchases section: attach **all six** — `module.fractions.full`, `module.add.full`, `module.placevalue.full`, `bundle.all`, `bundle.rest.one`, `bundle.rest.two`. Apple reviews them with the binary; easy to miss
-- [ ] App Review Information: the 1.2 review notes from the listing doc; contact adamlaserlab@gmail.com; sign-in required **off**
-- [ ] App Information: category Education; Made for Kids, age band 6–8; age rating questionnaire (expect 4+); privacy policy URL `https://futrobject.github.io/JackFlash/privacy.html`
-- [ ] App Privacy: Purchase History only (App Functionality + Analytics; not linked; no tracking)
-- [ ] Pricing and Availability: Free; all territories; standard EULA
+- [x] Change the version to **1.2** (General → Version), then Build → select **1.2 (10)** (not 9 — see the update above)
+- [x] Paste from `JackFlash-AppStore-Listing.md`: name, subtitle, promotional text (1.2, 159 chars), description (3,325 chars), keywords, What's New (1.2)
+- [x] In-App Purchases section: attach **all six** — `module.fractions.full`, `module.add.full`, `module.placevalue.full`, `bundle.all`, `bundle.rest.one`, `bundle.rest.two`. Apple reviews them with the binary; easy to miss
+- [x] App Review Information: the 1.2 review notes from the listing doc; contact adamlaserlab@gmail.com; sign-in required **off**
+- [x] App Information: category Education; Made for Kids, age band 6–8; age rating questionnaire (expect 4+); privacy policy URL `https://futrobject.github.io/JackFlash/privacy.html`
+- [x] App Privacy: Purchase History only (App Functionality + Analytics; not linked; no tracking) — published
+- [x] Pricing and Availability: Free; all territories; standard EULA
 - [x] Screenshots already on the version page (uploaded 2026-10-12). Optional: a Place Value frame
 
 **3. Device pass on 1.2 (10)** (TestFlight install of build 10, or the store-flavour Xcode build)
-- [ ] Place Value, Build & Read: the first item shows its disc chart (the build-9 bug), in Concrete and after switching modes
-- [ ] Practice header: the centered pull-tab opens and closes the session panel in every module; the closing tap types nothing (new in 1.2 (10), `docs/practice-header-ui.md` revision 3)
-- [ ] Sandbox: buy Place Value → its locked groups open. Fresh install: buy All of JackFlash → every module open, no $3.99 buttons left
-- [ ] **Restore Purchases round-trip**: delete → reinstall → Restore → everything returns without payment (never checked off; Apple requires it)
-- [ ] Airplane mode: launch, fonts, practice in every module
-- [ ] Store screen: Multiply Included, three $3.99 modules, All of JackFlash $9.99, Connections Coming Soon, Restore
+- [x] Place Value, Build & Read: the first item shows its disc chart (the build-9 bug) — 2026-11-07
+- [x] Practice header: the centered pull-tab opens and closes the session panel in every module; the closing tap types nothing — 2026-11-07
+- [x] Sandbox 2026-11-07: bought Place Value (groups open) → card became "The rest of JackFlash" $5.99 → bought a second module → card $1.99 → bought it: every module open, no buy buttons, card shows ✓. The $5.99/$1.99 "rest" ladder works against real App Store products
+- [ ] **Post-launch follow-up (1.3):** when the family owns two modules, the last module still shows its $3.99 button next to the $1.99 "rest" card, which buys strictly more. Honest but reads like a mistake — replace that button with "Included in the rest of JackFlash, $1.99" when the rest offer costs less than the module
+- [x] **Restore Purchases round-trip** — 2026-11-07: delete → reinstall → Restore brought back both modules and the bundle, no payment sheet
+- [x] Airplane mode: launch, fonts, practice in every module — 2026-11-07
+- [x] Store screen: Multiply Included, three $3.99 modules, All of JackFlash $9.99, Connections Coming Soon, Restore — 2026-11-07; one answer of every kind with a wrong one each, all four modules
 
 **4. Submit**
-- [ ] Version page → **Submit for Review**. TestFlight Beta App Review for the Friends group is optional, not a prerequisite
+- [x] Version page → **Add for Review** → Submit — 2026-11-06 9:03 PM. Seven items in review: the version and six purchases
+- [x] 2026-11-08: Apple's automated Kids Category (guideline 1.3) questionnaire arrived as a **Rejected** status (filed under 2.1.0 App Completeness). Answered in the thread the same day — but **a thread reply does not re-queue a rejected submission.** It sat at "Unresolved Issues" with a greyed-out Resubmit button for 8 days.
+- [x] 2026-11-16: fix = make an edit on the version (the 1.3 answers were added to App Review Information → Notes, which also helps the next reviewer), Save, then **Resubmit to App Review** becomes active. Resubmitted 2:06 PM, Waiting for Review. **Rule for every future "information needed" rejection: reply in the thread AND edit the notes AND resubmit.**
 - [ ] After approval: Release (manual or automatic as set on the version page), then update `public/landing.html`'s store CTA/toast with the real App Store link; put the Place Value / bundle line into the in-app Privacy/Terms/FAQ in the next build (the in-app FAQ still says "no bundle")
 
 **Done in-repo 2026-11-06:** listing doc (promo, description, What's New, review notes, what-ships note), landing pricing rows + FAQ + Family Sharing line, support "What's free" answer.
@@ -151,7 +155,7 @@ Re-upload recipe: `npm --prefix "<primary checkout>" run cap:sync` (store build,
 - [ ] Keep Jack on the tester build; note anything in Add that needs fixing before it ships
 - [x] App Store Connect → In-App Purchases: `module.add.full` created ($3.99, non-consumable) — 2026-10-13. **Not attached to 1.0.**
 - [x] IAP review screenshot: `screenshots/iap-review/add-subtract-store.png` (1206 × 2622 — Apple only accepts App Store screenshot sizes here) — upload it on the IAP page so it reaches "Ready to Submit"
-- [x] RevenueCat: `add` entitlement ← `module.add.full`; custom package `add` in the current offering — 2026-10-13
+- [x] RevenueCat: `add` entitlement ← `module.add.full` — 2026-10-13. (The `add` package was NOT in the offering until 2026-11-07.)
 - [x] Code (2026-10-13): removed `add` from `STAGED_MODULES` (`src/modules/moduleRegistry.js`); set `module.add.full` to `available: true` and map its entitlement in `purchaseManager.js`. Free sample = `colAdd` + `facts` (already set in `add.jsx`)
 - [x] Play-tested the store build in the preview (2026-10-13): Add in onboarding and the picker, column adding free (right and wrong answer), colSub/mental/words locked, simulated buy unlocks them, Place Value + Connections still Coming Soon, no bundle; Multiply loads
 - [x] 1.1 (2) archived and uploaded (2026-10-13); add-on IAP removed from the 1.0 draft submission (only Fractions rides with 1.0)
@@ -182,7 +186,7 @@ Ships after 1.1 is live. Bundle = **$9.99, every module including future ones** 
 **Place Value**
 - [ ] Jack uses it on the tester build (already open there); note anything to fix before it ships. Check the module against `docs/place-value-spec.md` and the QA convention in CLAUDE.md (every answerType × CPA mode, one wrong answer each)
 - [ ] App Store Connect: IAP `module.placevalue.full` ($3.99, non-consumable), review screenshot at 1206 × 2622 — **don't** click "Add for Review" on the IAP page
-- [x] RevenueCat (2026-10-14): entitlement `placeValue` ← `module.placevalue.full`; custom package `placeValue` in the current offering
+- [x] RevenueCat (2026-10-14): entitlement `placeValue` ← `module.placevalue.full`. (The `placeValue` package was NOT in the offering until 2026-11-07.)
 - [x] Code (2026-10-14): `placeValue` unstaged; `module.placevalue.full` available with a "what's free" description (Build & Read free); `placeValue` entitlement mapped. Pre-release pass fixed X3 (true answers marked wrong) and V2 (nonsense / >10,000 choices) — see the spec's last section
 
 **Family Sharing (decided 2026-10-14 — do now, it's irreversible)**
@@ -193,7 +197,7 @@ Ships after 1.1 is live. Bundle = **$9.99, every module including future ones** 
   - `bundle.all` — $9.99 — display name "All of JackFlash" — "Every module, including the ones still to come."
   - `bundle.rest.one` — $5.99 — "The rest of JackFlash" — "Every other module, including ones to come."
   - `bundle.rest.two` — $1.99 — "The rest of JackFlash" — same description
-- [x] RevenueCat (2026-10-14): entitlement `all` ← the three bundle products only; packages `all`, `rest1`, `rest2` in the current offering
+- [x] RevenueCat (2026-10-14): entitlement `all` ← the three bundle products only. (Packages `all`, `rest1`, `rest2` were NOT in the offering until 2026-11-07.)
 - [x] IAP review screenshots (1206 × 2622) in `screenshots/iap-review/`: `place-value-and-all-of-jackflash.png` (Place Value + bundle.all), `rest-of-jackflash-owns-one.png`, `rest-of-jackflash-owns-two.png`
 - [x] Code (2026-10-14): bundle hidden when what's left to buy costs less; savings vs what's left; "Every module, including the ones still to come"; owning the bundle marks every module owned (no $3.99 buttons, no double charge); web build shows an in-app note
 - [x] Preview play-test of the store build (2026-10-14): bundle appears (save $1.98); hidden when Fractions owned; bundle buy unlocks all, no buy buttons left, Connections "Coming soon · included"
