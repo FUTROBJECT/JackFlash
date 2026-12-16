@@ -1,7 +1,7 @@
 # JackFlash — App Store v1 Launch: Readiness Status & Punch List
 
 **Audited:** 2026-08-21 (full repo verification sweep — build, flags, offline, assets, compliance). **Updated:** 2026-11-06 (decided: submit **1.2 (9)** to the App Store as the first public release; 1.0 and 1.1 never shipped. Listing, landing and support copy updated for 1.2).
-**❌ 1.2 (11) rejected 2026-12-16 (Guideline 2.1(b): the in-app purchases were not in the submission). The launch crash is fixed — Apple got past launch. Next: put the six purchases back in the submission with a new binary, build 12 — see "1.2 (11) rejected" below.**
+**❌ 1.2 (11) rejected 2026-12-16 (Guideline 2.1(b): the in-app purchases were not in the submission). The launch crash is fixed — Apple got past launch. **1.2 (12) uploaded 2026-12-16.** Still to do in App Store Connect: select build 12, attach all six purchases, check for seven items, Resubmit — see "1.2 (11) rejected" below.**
 **❌ 1.2 (10) rejected 2026-11-29 (Guideline 2.1(a), crash on launch; submission 62b3e0b4-…). Cause found and fixed in the native shell; **1.2 (11) archived and uploaded 2026-11-29 10:16 PM** (from `main`). Still to do: select build 11, add the review note, Resubmit — see the next section.** 1.2 (10) had been submitted 2026-11-06 9:03 PM with all six in-app purchases and resubmitted 2026-11-16.
 
 ---
@@ -17,11 +17,11 @@
 - [ ] Monetization → In-App Purchases: note the status of all six (`module.fractions.full`, `module.add.full`, `module.placevalue.full`, `bundle.all`, `bundle.rest.one`, `bundle.rest.two`). Each must read **Ready to Submit**. "Developer Action Needed" or "Rejected": open it, read the note, edit and save. "Missing Metadata": usually the review screenshot (`screenshots/iap-review/`)
 - [x] Purchases checked 2026-12-16: all six are Drafts, "Prepare for Submission" — none rejected, none needing an edit
 - [x] **1.2 (12) archived 2026-12-16** from `main` with Xcode 27.3 (`JackFlash 1.2 (12).xcarchive`, dSYM UUID B50F4CEA-…; store bundle, scene delegate and the regroup-mark fix confirmed in the archive). Release store build launched on the iOS 27.2 iPhone 17 Pro Max and iPad Air 11-inch (M3) simulators first
-- [ ] **Upload 1.2 (12)** — the CLI upload failed 2026-12-16: Xcode's Apple account session had expired ("Your session has expired. Please log in."). Adam signs in again in Xcode → Settings → Accounts, then the same `xcodebuild -exportArchive` uploads it (or Organizer → Distribute App)
+- [x] **1.2 (12) uploaded 2026-12-16 4:54 PM** from the CLI. The first tries failed with "Your session has expired. Please log in."; removing and re-adding the Apple ID in Xcode → Settings → Accounts fixed it (a plain re-sign-in did not)
 - [ ] 1.2 version page: select build 12, then **In-App Purchases and Subscriptions** → select all six → Save
 - [ ] Before submitting, the submission's item list must show **seven items**: the version and six purchases
 - [ ] Resubmit to App Review, and reply in the thread
-- [ ] Build number to 13
+- [x] Build number bumped to 13 — 2026-12-16
 
 **Rule from now on.** After any rejection, check the purchases are still in the submission before pressing Resubmit. Swapping the build is not enough.
 
@@ -74,7 +74,7 @@ App        main          (symbolicated with the 1.2 (10) dSYM, UUID 4C7FC876-…
 - (a) Archive from `main`: the fix plus those three changes.
 - (b) Archive from `release/1.2-build-11`: the build-10 commit `54ee5d9` plus only the fix and build number 11. Smallest change from what was device-tested on 2026-11-07.
 
-**On `main` but not in build 11 (2026-11-30):** addition regroup marks are accepted only where the sum needs them (3bf622b; Adam found 526 + 170 taking a regroup "1" on the phone). Play-tested in the preview, not on a device. It rides in the next build (12) — `docs/add-spec.md` → "Addition marks only when needed".
+**On `main` but not in build 11 (2026-11-30; it is in build 12):** addition regroup marks are accepted only where the sum needs them (3bf622b; Adam found 526 + 170 taking a regroup "1" on the phone). Play-tested in the preview, not on a device. It rides in the next build (12) — `docs/add-spec.md` → "Addition marks only when needed".
 
 **Resubmit — in order**
 - [x] Store `cap:sync` in the primary checkout on `main` — 2026-11-29
