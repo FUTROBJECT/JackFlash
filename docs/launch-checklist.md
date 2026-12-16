@@ -1,7 +1,7 @@
 # JackFlash — App Store v1 Launch: Readiness Status & Punch List
 
 **Audited:** 2026-08-21 (full repo verification sweep — build, flags, offline, assets, compliance). **Updated:** 2026-11-06 (decided: submit **1.2 (9)** to the App Store as the first public release; 1.0 and 1.1 never shipped. Listing, landing and support copy updated for 1.2).
-**❌ 1.2 (11) rejected 2026-12-16 (Guideline 2.1(b): the in-app purchases were not in the submission). The launch crash is fixed — Apple got past launch. **1.2 (12) uploaded 2026-12-16.** Still to do in App Store Connect: select build 12, attach all six purchases, check for seven items, Resubmit — see "1.2 (11) rejected" below.**
+**❌ 1.2 (11) rejected 2026-12-16 (Guideline 2.1(b): the in-app purchases were not in the submission). The launch crash is fixed — Apple got past launch. **🚀 1.2 (12) submitted 2026-12-16 5:40 PM with all six purchases: seven items, all Waiting for Review (submission a1eafac0-5dbc-4c7b-a896-05312dbeb451).** How it got there: "1.2 (11) rejected" below.**
 **❌ 1.2 (10) rejected 2026-11-29 (Guideline 2.1(a), crash on launch; submission 62b3e0b4-…). Cause found and fixed in the native shell; **1.2 (11) archived and uploaded 2026-11-29 10:16 PM** (from `main`). Still to do: select build 11, add the review note, Resubmit — see the next section.** 1.2 (10) had been submitted 2026-11-06 9:03 PM with all six in-app purchases and resubmitted 2026-11-16.
 
 ---
@@ -18,13 +18,14 @@
 - [x] Purchases checked 2026-12-16: all six are Drafts, "Prepare for Submission" — none rejected, none needing an edit
 - [x] **1.2 (12) archived 2026-12-16** from `main` with Xcode 27.3 (`JackFlash 1.2 (12).xcarchive`, dSYM UUID B50F4CEA-…; store bundle, scene delegate and the regroup-mark fix confirmed in the archive). Release store build launched on the iOS 27.2 iPhone 17 Pro Max and iPad Air 11-inch (M3) simulators first
 - [x] **1.2 (12) uploaded 2026-12-16 4:54 PM** from the CLI. The first tries failed with "Your session has expired. Please log in."; removing and re-adding the Apple ID in Xcode → Settings → Accounts fixed it (a plain re-sign-in did not)
-- [ ] 1.2 version page: select build 12 → Save
-- [ ] **Add the purchases to the submission with "Add for Review".** Per Apple's help page "Submit an In-App Purchase" (read 2026-12-16): Monetization → In-App Purchases → **Edit** → tick all six → **Add for Review** → pick the existing submission that holds the 1.2 version if it is offered (otherwise Create New Submission and include app version 1.2). "Add for Review" only adds the item to a submission; nothing reaches Apple until Submit / Resubmit. **The November instruction below ("Do not click Add for Review on any product page") was wrong** and is the likely reason the purchases stayed drafts
-- [ ] Before submitting, the submission's item list must show **seven items**: the version and six purchases
-- [ ] Resubmit to App Review, and reply in the thread
+- [x] 1.2 version page: build 12 selected — 2026-12-16
+- [x] **Add the purchases to the submission with "Add for Review".** Per Apple's help page "Submit an In-App Purchase" (read 2026-12-16): Monetization → In-App Purchases → **Edit** → tick all six → **Add for Review** → pick the existing submission that holds the 1.2 version if it is offered (otherwise Create New Submission and include app version 1.2). "Add for Review" only adds the item to a submission; nothing reaches Apple until Submit / Resubmit. **The November instruction below ("Do not click Add for Review on any product page") was wrong** and is the likely reason the purchases stayed drafts
+- [x] First try 2026-12-16 ~5:25 PM went wrong: the version was resubmitted alone while the six purchases sat in a separate Draft Submission ("Unable to Submit for Review — add an app version"). Fix: App Review → cancel the waiting submission (version becomes Developer Rejected, harmless) → 1.2 version page → Add for Review → choose the existing draft → seven items
+- [x] **Submitted 2026-12-16 5:40 PM: seven items** (iOS App 1.2 (12) + six purchases), all Waiting for Review. Submission a1eafac0-5dbc-4c7b-a896-05312dbeb451. The proof is the purchases' own status reading Waiting for Review
+- [ ] Optional: reply in the old rejection thread that build 12 is submitted with all six purchases
 - [x] Build number bumped to 13 — 2026-12-16
 
-**Rule from now on.** After any rejection, check the purchases are still in the submission before pressing Resubmit. Swapping the build is not enough.
+**Rule from now on.** The version and every purchase must be in the SAME submission: open App Review → the submission → count the items before and after submitting. Swapping the build is not enough, and a version submitted alone has to be cancelled and re-added to the purchases' draft.
 
 ---
 
