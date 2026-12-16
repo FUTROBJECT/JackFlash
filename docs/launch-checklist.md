@@ -18,7 +18,8 @@
 - [x] Purchases checked 2026-12-16: all six are Drafts, "Prepare for Submission" — none rejected, none needing an edit
 - [x] **1.2 (12) archived 2026-12-16** from `main` with Xcode 27.3 (`JackFlash 1.2 (12).xcarchive`, dSYM UUID B50F4CEA-…; store bundle, scene delegate and the regroup-mark fix confirmed in the archive). Release store build launched on the iOS 27.2 iPhone 17 Pro Max and iPad Air 11-inch (M3) simulators first
 - [x] **1.2 (12) uploaded 2026-12-16 4:54 PM** from the CLI. The first tries failed with "Your session has expired. Please log in."; removing and re-adding the Apple ID in Xcode → Settings → Accounts fixed it (a plain re-sign-in did not)
-- [ ] 1.2 version page: select build 12, then **In-App Purchases and Subscriptions** → select all six → Save
+- [ ] 1.2 version page: select build 12 → Save
+- [ ] **Add the purchases to the submission with "Add for Review".** Per Apple's help page "Submit an In-App Purchase" (read 2026-12-16): Monetization → In-App Purchases → **Edit** → tick all six → **Add for Review** → pick the existing submission that holds the 1.2 version if it is offered (otherwise Create New Submission and include app version 1.2). "Add for Review" only adds the item to a submission; nothing reaches Apple until Submit / Resubmit. **The November instruction below ("Do not click Add for Review on any product page") was wrong** and is the likely reason the purchases stayed drafts
 - [ ] Before submitting, the submission's item list must show **seven items**: the version and six purchases
 - [ ] Resubmit to App Review, and reply in the thread
 - [x] Build number bumped to 13 — 2026-12-16
