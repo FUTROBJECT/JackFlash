@@ -15,7 +15,9 @@
 **Fix — in order**
 - [ ] App Store Connect → Business: no agreement, tax or banking item waiting (Paid Apps must be Active)
 - [ ] Monetization → In-App Purchases: note the status of all six (`module.fractions.full`, `module.add.full`, `module.placevalue.full`, `bundle.all`, `bundle.rest.one`, `bundle.rest.two`). Each must read **Ready to Submit**. "Developer Action Needed" or "Rejected": open it, read the note, edit and save. "Missing Metadata": usually the review screenshot (`screenshots/iap-review/`)
-- [ ] Upload a new binary, **1.2 (12)** (Apple asks for one; a first-time purchase can only be attached alongside a new build). `main` at build 12 also carries the addition regroup-mark fix
+- [x] Purchases checked 2026-12-16: all six are Drafts, "Prepare for Submission" — none rejected, none needing an edit
+- [x] **1.2 (12) archived 2026-12-16** from `main` with Xcode 27.3 (`JackFlash 1.2 (12).xcarchive`, dSYM UUID B50F4CEA-…; store bundle, scene delegate and the regroup-mark fix confirmed in the archive). Release store build launched on the iOS 27.2 iPhone 17 Pro Max and iPad Air 11-inch (M3) simulators first
+- [ ] **Upload 1.2 (12)** — the CLI upload failed 2026-12-16: Xcode's Apple account session had expired ("Your session has expired. Please log in."). Adam signs in again in Xcode → Settings → Accounts, then the same `xcodebuild -exportArchive` uploads it (or Organizer → Distribute App)
 - [ ] 1.2 version page: select build 12, then **In-App Purchases and Subscriptions** → select all six → Save
 - [ ] Before submitting, the submission's item list must show **seven items**: the version and six purchases
 - [ ] Resubmit to App Review, and reply in the thread
