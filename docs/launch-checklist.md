@@ -1,7 +1,27 @@
 # JackFlash — App Store v1 Launch: Readiness Status & Punch List
 
 **Audited:** 2026-08-21 (full repo verification sweep — build, flags, offline, assets, compliance). **Updated:** 2026-11-06 (decided: submit **1.2 (9)** to the App Store as the first public release; 1.0 and 1.1 never shipped. Listing, landing and support copy updated for 1.2).
+**❌ 1.2 (11) rejected 2026-12-16 (Guideline 2.1(b): the in-app purchases were not in the submission). The launch crash is fixed — Apple got past launch. Next: put the six purchases back in the submission with a new binary, build 12 — see "1.2 (11) rejected" below.**
 **❌ 1.2 (10) rejected 2026-11-29 (Guideline 2.1(a), crash on launch; submission 62b3e0b4-…). Cause found and fixed in the native shell; **1.2 (11) archived and uploaded 2026-11-29 10:16 PM** (from `main`). Still to do: select build 11, add the review note, Resubmit — see the next section.** 1.2 (10) had been submitted 2026-11-06 9:03 PM with all six in-app purchases and resubmitted 2026-11-16.
+
+---
+
+## ❌ 1.2 (11) rejected: in-app purchases not submitted (2026-12-16)
+
+**What Apple said** (same submission 62b3e0b4-…, reviewed 2026-12-16 on an iPhone 17 Pro Max, version 1.2 (11)): Guideline 2.1(b), App Completeness. "The app includes references to paid digital subscription/contents but the associated In-App Purchase products have not been submitted for review." Next step in their words: "submit the In-App Purchase products and upload a new binary."
+
+**What it means.** The build launched and was reviewed, so the 2.1(a) crash is resolved. The six purchases went in with the version on 2026-11-06 ("seven items in review") but were no longer part of the submission when build 11 was reviewed. Not yet confirmed in App Store Connect which state each purchase is in (the Mac's browser was not signed in on 2026-12-16).
+
+**Fix — in order**
+- [ ] App Store Connect → Business: no agreement, tax or banking item waiting (Paid Apps must be Active)
+- [ ] Monetization → In-App Purchases: note the status of all six (`module.fractions.full`, `module.add.full`, `module.placevalue.full`, `bundle.all`, `bundle.rest.one`, `bundle.rest.two`). Each must read **Ready to Submit**. "Developer Action Needed" or "Rejected": open it, read the note, edit and save. "Missing Metadata": usually the review screenshot (`screenshots/iap-review/`)
+- [ ] Upload a new binary, **1.2 (12)** (Apple asks for one; a first-time purchase can only be attached alongside a new build). `main` at build 12 also carries the addition regroup-mark fix
+- [ ] 1.2 version page: select build 12, then **In-App Purchases and Subscriptions** → select all six → Save
+- [ ] Before submitting, the submission's item list must show **seven items**: the version and six purchases
+- [ ] Resubmit to App Review, and reply in the thread
+- [ ] Build number to 13
+
+**Rule from now on.** After any rejection, check the purchases are still in the submission before pressing Resubmit. Swapping the build is not enough.
 
 ---
 
